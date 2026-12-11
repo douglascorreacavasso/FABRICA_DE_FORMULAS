@@ -34,7 +34,7 @@ if [ "$OS" = Linux ]; then
   [ -n "$PLUGIN" ] || { echo 'Plugin Qt xcb ausente no pacote.'; exit 1; }
   command -v ldd >/dev/null || { echo 'Ferramenta ldd ausente; sistema Linux não suportado.'; exit 2; }
   qt_missing() {
-    LD_LIBRARY_PATH="$(dirname "$PLUGIN")/../../lib:$STAGE/$NAME/_internal:${LD_LIBRARY_PATH:-}" ldd "$PLUGIN" | awk '/not found/ {print $1}'
+    LD_LIBRARY_PATH="$(dirname "$PLUGIN")/../../lib:$STAGE/$NAME/_internal${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ldd "$PLUGIN" | awk '/not found/ {print $1}'
   }
   MISSING=$(qt_missing)
   if [ -n "$MISSING" ]; then

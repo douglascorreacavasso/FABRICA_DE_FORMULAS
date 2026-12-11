@@ -1,4 +1,4 @@
-import tempfile,unittest,json,subprocess,os,platform
+import tempfile,unittest,json,subprocess,os,platform,shutil
 from pathlib import Path
 from instalador.release_gate import collect,proof,REQUIRED
 from instalador.pack_posix import pack
@@ -33,6 +33,14 @@ class Gate(unittest.TestCase):
     exe.write_text('#!/bin/bash\n'+('case "$0" in */app/*) exit 17;; esac\n' if fail else '')+'printf "OK: fixture\\n" > "$3"\n',encoding='utf-8');exe.chmod(0o755);(app/'version').write_text(version);return pack(app,p/'setup.sh','Linux','x86_64')
    def install(setup,ok=True,mode='--no-launch'):
     r=subprocess.run(['bash',str(setup),mode],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30);self.assertEqual(r.returncode==0,ok,r.stdout.decode(errors='replace'))
+   # Teste negativo: o pacote sem plugin deve ser recusado antes de criar destino.
+   setup=make('missing-plugin');install(setup,False);self.assertFalse(dest.exists())
+   # Biblioteca ELF mínima, apenas fixture do preflight ldd, não representa Qt real.
+   compiler=shutil.which('cc')
+   if not compiler:self.skipTest('compilador ausente para fixture ELF')
+   plugin=app/'_internal'/'PyQt6'/'Qt6'/'plugins'/'platforms'/'libqxcb.so'
+   plugin.parent.mkdir(parents=True)
+   subprocess.run([compiler,'-shared','-fPIC','-x','c','-','-o',str(plugin)],input=b'#include <stdio.h>\nvoid fixture(void){puts("fixture");}\n',check=True)
    setup=make('one');install(setup,mode='--verify-payload');install(setup);self.assertEqual((dest/'version').read_text(),'one')
    memory=dest.parent/'dados'/'db';memory.parent.mkdir();memory.write_text('preserve')
    setup=make('two',True);install(setup,False);self.assertEqual((dest/'version').read_text(),'one');self.assertEqual(memory.read_text(),'preserve')
