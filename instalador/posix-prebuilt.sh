@@ -28,6 +28,30 @@ if command -v pgrep >/dev/null && pgrep -f "^$BASE/$REL( |$)" >/dev/null; then e
 if [ "$OS" = Linux ] && [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then echo 'Sessão gráfica necessária.'; exit 2; fi
 # Official artifact is hashed; no dependency downloads and no compilation on target.
 tar -xzf "$STAGE/payload.tgz" -C "$STAGE"
+# Verifique as bibliotecas nativas antes de substituir qualquer instalação.
+if [ "$OS" = Linux ]; then
+  PLUGIN=$(find "$STAGE/$NAME" -name libqxcb.so -type f -print -quit)
+  [ -n "$PLUGIN" ] || { echo 'Plugin Qt xcb ausente no pacote.'; exit 1; }
+  command -v ldd >/dev/null || { echo 'Ferramenta ldd ausente; sistema Linux não suportado.'; exit 2; }
+  qt_missing() {
+    LD_LIBRARY_PATH="$(dirname "$PLUGIN")/../../lib:$STAGE/$NAME/_internal:${LD_LIBRARY_PATH:-}" ldd "$PLUGIN" | awk '/not found/ {print $1}'
+  }
+  MISSING=$(qt_missing)
+  if [ -n "$MISSING" ]; then
+    printf 'Dependências gráficas ausentes:\n%s\n' "$MISSING"
+    # Instalação de bibliotecas do sistema só com consentimento e gerenciador oficial.
+    if command -v apt-get >/dev/null && command -v sudo >/dev/null && [ -t 0 ] && [ "$MODE" != --no-launch ]; then
+      printf 'Autoriza instalar bibliotecas gráficas oficiais do Ubuntu (sudo)? [s/N] '
+      read -r answer
+      case "$answer" in
+        s|S) sudo apt-get update && sudo apt-get install -y libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-shape0 libxcb-icccm4 libxcb-keysyms1 libpulse0 libva2 libva-drm2 libnss3 libasound2t64 ;;
+        *) echo 'Instalação cancelada; dados e versão anterior preservados.'; exit 1;;
+      esac
+      MISSING=$(qt_missing)
+    fi
+    [ -z "$MISSING" ] || { printf 'Ainda faltam bibliotecas:\n%s\n' "$MISSING"; exit 1; }
+  fi
+fi
 run_bounded(){
   "$@" & local pid=$!
   ( sleep 120 & local timer=$!; trap 'kill "$timer" 2>/dev/null || true; exit 0' TERM INT; wait "$timer"; kill -TERM "$pid" 2>/dev/null || true; sleep 5; kill -KILL "$pid" 2>/dev/null || true ) & local watchdog=$!

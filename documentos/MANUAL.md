@@ -30,3 +30,6 @@ O instalador deve ser compilado em ambiente da plataforma e incorporar Python e 
 
 ## English summary
 A desktop mathematical discovery lab. Use the operational workspace directly, or choose the optional guided tutorials and lessons. Source downloads are not installers. Native release artifacts must pass platform checks and release approval. The complete English application and full native validation are not certified yet.
+
+### Resultado nativo observado na primeira execução
+A execução 48803704435 registrou sucesso nos runners Windows 2022 e 2025. O Ubuntu 24.04 compilou o aplicativo, mas falhou ao iniciar Qt/xcb (código -6), com bibliotecas libxcb-shape, libxcb-icccm e libxcb-keysyms ausentes e avisos de libpulse/libva. A revisão seguinte acrescenta essas dependências ao runner e verifica o plugin antes de trocar a instalação Linux; a instalação de bibliotecas via apt exige confirmação. A correção ainda precisa passar na nova execução. Windows Server em CI não equivale a Windows 10/11 desktop real.

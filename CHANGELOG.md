@@ -3,6 +3,7 @@
 - Corrige nomes e ausência de pacotes nos inicializadores Windows/Linux/macOS.
 - Vincula o site ao repositório oficial e acrescenta capturas históricas e documentação consolidada.
 - Amplia CI Windows com reinstalação, preservação de dados, verificação pós-reinstalação, desinstalação e coleta de logs.
+- Corrige dependências Qt/xcb ausentes identificadas nos logs nativos de Ubuntu; adiciona diagnóstico prévio no pacote Linux e consentimento para dependências de sistema.
 - Não declara homologação nativa nem publica Release sem aprovação.
 
 ## V2.4.3 — candidata bloqueada
