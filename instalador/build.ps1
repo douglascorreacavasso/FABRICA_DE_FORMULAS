@@ -26,7 +26,8 @@ Check-Native
 $setup = Join-Path $PWD 'release/FabricaDeFormulas-Setup-x64.exe'
 if ($TestInstaller) {
 $testdir = Join-Path $env:TEMP ('FF-setup-' + [guid]::NewGuid().ToString('N'))
-$p = Run-Bounded $setup @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/DIR="'+$testdir+'"')) 600
+$log = Join-Path $PWD 'smoke-install.log'
+$p = Run-Bounded $setup @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/DIR="'+$testdir+'"'),('/LOG="'+$log+'"')) 600
 if ($p.ExitCode -ne 0) { throw 'Instalação silenciosa falhou' }
 try {
   $installed = Join-Path $testdir 'FabricaDeFormulas.exe'
@@ -40,9 +41,28 @@ try {
     $ui = Run-Bounded $installed @('--ui-smoke-test','--smoke-output',('"'+$proofUI+'"')) 120
     if ($ui.ExitCode -ne 0 -or !(Test-Path $proofUI) -or !( (Get-Content $proofUI -Raw -Encoding UTF8).StartsWith('OK:') )) { throw 'Teste de janela e ícone Windows falhou' }
   }
+  # Reinstalação da mesma versão e preservação de dados reais do perfil do runner.
+  $dataDir = Join-Path $env:LOCALAPPDATA 'FabricaDeFormulas\dados'
+  New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
+  $marker = Join-Path $dataDir ('ci-preserve-'+[guid]::NewGuid().ToString('N')+'.txt')
+  Set-Content -LiteralPath $marker -Value 'preserve' -Encoding ascii
+  $repairLog = Join-Path $PWD 'smoke-repair.log'
+  $null = Run-Bounded $setup @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/DIR="'+$testdir+'"'),('/LOG="'+$repairLog+'"')) 600
+  if (!(Test-Path -LiteralPath $marker)) { throw 'Reinstalação perdeu dados' }
+  Remove-Item $proof2 -ErrorAction SilentlyContinue
+  $null = Run-Bounded $installed @('--smoke-test','--smoke-output',('"'+$proof2+'"'))
+  if (!(Test-Path $proof2) -or !( (Get-Content $proof2 -Raw -Encoding UTF8).StartsWith('OK:') )) { throw 'Verificação após reinstalação falhou' }
 } finally {
   $uninstaller = Join-Path $testdir 'unins000.exe'
-  if (Test-Path $uninstaller) { $p = Run-Bounded $uninstaller @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'); if ($p.ExitCode -ne 0) { throw 'Desinstalação falhou' } }
+  if (Test-Path $uninstaller) {
+    $uninstallLog = Join-Path $PWD 'smoke-uninstall.log'
+    $null = Run-Bounded $uninstaller @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/LOG="'+$uninstallLog+'"')) 600
+    if (Test-Path (Join-Path $testdir 'FabricaDeFormulas.exe')) { throw 'Executável permaneceu após desinstalação' }
+  }
+  if ($marker) {
+    if (!(Test-Path -LiteralPath $marker) -or (Get-Content -LiteralPath $marker -Raw).Trim() -ne 'preserve') { throw 'Desinstalação alterou dados' }
+    Remove-Item -LiteralPath $marker -Force
+  }
 }
 }
 $hash=(Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()

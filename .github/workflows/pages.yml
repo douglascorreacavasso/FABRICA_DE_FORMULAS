@@ -19,6 +19,8 @@ jobs:
           mkdir -p site
           cp index.html index.js instalacao.html site/
           cp -r assets site/
+          mkdir -p site/docs/capturas
+          cp docs/capturas/*.png site/docs/capturas/
           printf 'window.FABRICA_REPO="%s";\n' "$GITHUB_REPOSITORY" > site/assets/site-config.js
       - uses: actions/upload-pages-artifact@v3
         with:

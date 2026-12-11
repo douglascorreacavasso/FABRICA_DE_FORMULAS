@@ -68,6 +68,15 @@ jobs:
             release/FabricaDeFormulas-*
             release/proof.json
           if-no-files-found: error
+      - name: Guardar diagnósticos Windows inclusive em caso de falha
+        if: always() && runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-${{ matrix.os }}
+          path: |
+            smoke-*.txt
+            smoke-*.log
+          if-no-files-found: warn
   gate:
     needs: native
     runs-on: ubuntu-24.04

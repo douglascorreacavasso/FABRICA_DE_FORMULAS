@@ -71,7 +71,13 @@ O ZIP do repositório tem esses arquivos diretamente na raiz. O acervo históric
 
 ## Validação e limitações
 
-A nova arquitetura elimina a compilação no destino como rota pública. A matriz CI foi escrita para compilar, instalar, verificar a janela com 15 desafios, atualizar e desinstalar nos runners correspondentes, com manifesto e hashes por commit. A CI ainda não foi executada nesta sessão: Windows e macOS não estão disponíveis e a rede do ambiente Linux não permite baixar os empacotadores. A distribuição permanece bloqueada. Consulte [evidências locais](relatorios/v244/VALIDACAO.md). Nenhum teste local prova funcionamento universal.
+A nova arquitetura elimina a compilação no destino como rota pública. A matriz CI foi escrita para compilar, instalar, verificar a janela com 15 desafios, atualizar e desinstalar nos runners correspondentes, com manifesto e hashes por commit. O estado atualizado da matriz nativa deve ser consultado em [GitHub Actions](https://github.com/douglascorreacavasso/FABRICA_DE_FORMULAS/actions). A distribuição permanece bloqueada enquanto não houver Release aprovada. Os inicializadores procuram os nomes reais dos pacotes pré-compilados e informam a ausência de arquivos, sem tentar compilar no computador do usuário. Consulte [evidências locais](relatorios/v244/VALIDACAO.md). Nenhum teste local prova funcionamento universal.
+
+## Capturas e documentação consolidada
+
+![Ambiente operacional — captura histórica](docs/capturas/inicio.png)
+
+[Manual consolidado e critérios de homologação](documentos/MANUAL.md) · [English overview](#english-overview)
 
 ## Dados e direitos
 
@@ -86,3 +92,7 @@ Dados em `%LOCALAPPDATA%\FabricaDeFormulas\dados`, `~/.local/share/FabricaDeForm
 - [Autoria e direitos](DIREITOS.md)
 
 Não foi atribuída licença aberta ao código autoral sem autorização. Dependências e materiais de terceiros conservam suas próprias licenças.
+
+## English overview
+
+Formula Factory is a local desktop mathematical research lab by Douglas Corrêa Cavasso. It discovers candidate equations from data, evaluates expressions, checks dimensions, analyzes measurable multimedia features, and stores evidence in SQLite. The operational workspace opens immediately; optional guided tutorials and lessons are available in the top bar. This repository is source code, not a ready-to-install release. Native Windows x64, Ubuntu x64 and macOS Intel/Apple Silicon packages must pass CI and the required release review before distribution. See [Actions](https://github.com/douglascorreacavasso/FABRICA_DE_FORMULAS/actions), [Releases](https://github.com/douglascorreacavasso/FABRICA_DE_FORMULAS/releases) and [manual](documentos/MANUAL.md). Full English application translation is not yet certified.

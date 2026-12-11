@@ -1,3 +1,10 @@
+# Revisão de distribuição — 11/12/2026 (candidata 2.4.4)
+
+- Corrige nomes e ausência de pacotes nos inicializadores Windows/Linux/macOS.
+- Vincula o site ao repositório oficial e acrescenta capturas históricas e documentação consolidada.
+- Amplia CI Windows com reinstalação, preservação de dados, verificação pós-reinstalação, desinstalação e coleta de logs.
+- Não declara homologação nativa nem publica Release sem aprovação.
+
 ## V2.4.3 — candidata bloqueada
 
 - Leitura UTF-8 explícita, processos nativos com código real, fallback Python/WebView2, isolamento de dependências, nova verificação da janela antes/depois da troca e logs persistentes. Publicação retida até homologação.
