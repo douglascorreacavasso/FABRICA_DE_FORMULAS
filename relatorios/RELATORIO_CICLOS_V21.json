@@ -1,0 +1,47 @@
+{
+  "ciclos_solicitados": 10000,
+  "ciclos_executados": 10000,
+  "semente": 20261211,
+  "especialistas": {
+    "aritmetica": {
+      "executados": 10000,
+      "falhas": 0
+    },
+    "descoberta": {
+      "executados": 10000,
+      "falhas": 0
+    },
+    "isolamento": {
+      "executados": 10000,
+      "falhas": 0
+    },
+    "dados_invalidos": {
+      "executados": 10000,
+      "falhas": 0
+    },
+    "seguranca_AST": {
+      "executados": 10000,
+      "falhas": 0
+    },
+    "dominio": {
+      "executados": 10000,
+      "falhas": 0
+    },
+    "precisao": {
+      "executados": 10000,
+      "falhas": 0
+    },
+    "ingestao": {
+      "executados": 10000,
+      "falhas": 0
+    },
+    "persistencia": {
+      "executados": 100,
+      "falhas": 0
+    }
+  },
+  "participacoes": 80100,
+  "falhas": [],
+  "segundos": 25.201,
+  "metodo": "Verificadores programáticos, não LLMs independentes. Cenários não exaustivos."
+}

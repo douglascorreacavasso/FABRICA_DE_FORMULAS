@@ -1,0 +1,36 @@
+{
+  "cycles": 100000,
+  "seed_python": 2422026,
+  "python_checks": {
+    "pré-requisito WebView2": 100000,
+    "Host local": 100000,
+    "origem local": 100000,
+    "limites HTTP": 100000,
+    "rejeição de tamanho": 100000,
+    "motor de cálculo": 100000,
+    "arquivos essenciais": 101,
+    "API real": 101,
+    "API bloqueio origem": 101,
+    "persistência SQLite": 101
+  },
+  "javascript": {
+    "cycles": 100000,
+    "checks": 800000,
+    "failures": 0,
+    "seed": 2363970,
+    "coverage": [
+      "seleção SO desktop/mobile",
+      "URL GitHub Pages",
+      "rejeição de repositório inválido",
+      "link de instalação",
+      "estado navegação",
+      "retorno",
+      "preservação da área",
+      "modos opcionais"
+    ]
+  },
+  "checks": 1400404,
+  "failures": 0,
+  "seconds": 5.84,
+  "limitations": "Verificadores programáticos: políticas do inicializador, API, armazenamento, motor, roteamento de downloads e estado de tela. Não são ciclos de instalação nativa Windows/macOS/Linux nem agentes LLM."
+}

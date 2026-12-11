@@ -1,0 +1,23 @@
+{
+  "cycles": 100000,
+  "checks": 401500,
+  "failures": 0,
+  "seed": 2432026,
+  "fault_counts": {
+    "ui": 19975,
+    "download": 20098,
+    "import": 20084,
+    "wheel": 20061,
+    "all_failed": 33906,
+    "timeout": 19889,
+    "successful_routes": 66094,
+    "test": 19751,
+    "python": 20144,
+    "disk": 20008,
+    "build": 20044,
+    "rollback": 19981
+  },
+  "filesystem_transactions": 500,
+  "seconds": 0.813,
+  "method": "Simulação de falhas do seletor real + transações de arquivos reais. Não instalações nativas nem agentes LLM."
+}

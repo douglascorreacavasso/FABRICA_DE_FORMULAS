@@ -1,0 +1,44 @@
+[
+  {
+    "formula": "2*x*x*z+3*z**3-1",
+    "v22": "candidata",
+    "v23": "validada_empiricamente",
+    "teste_v23": {
+      "acerto": 1.0,
+      "mae": 7.827072323607353e-16,
+      "n": 40,
+      "invalidos": 0,
+      "acerto_linhas": 1.0,
+      "distintos": 40
+    },
+    "expressao_v23": "(2.0000000000000013)*(x*x*z)+(3.0000000000000009)*(z*z*z)+(-1.0000000000000004)*(1)"
+  },
+  {
+    "formula": "2*sin(x*z)+3*z",
+    "v22": "candidata",
+    "v23": "validada_empiricamente",
+    "teste_v23": {
+      "acerto": 1.0,
+      "mae": 1.0720591081536667e-16,
+      "n": 40,
+      "invalidos": 0,
+      "acerto_linhas": 1.0,
+      "distintos": 40
+    },
+    "expressao_v23": "(3)*(z)+(2.0000000000000004)*(sin(x*z))"
+  },
+  {
+    "formula": "3*cos(x*x)+1",
+    "v22": "candidata",
+    "v23": "validada_empiricamente",
+    "teste_v23": {
+      "acerto": 1.0,
+      "mae": 2.1094237467877973e-16,
+      "n": 40,
+      "invalidos": 0,
+      "acerto_linhas": 1.0,
+      "distintos": 40
+    },
+    "expressao_v23": "(3)*(cos(x**2))+(1.0000000000000002)*(1)"
+  }
+]

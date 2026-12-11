@@ -1,0 +1,83 @@
+FÁBRICA DE FÓRMULAS V2.3.1 — VALIDAÇÃO DA DISTRIBUIÇÃO
+Ambiente: Linux; Python Python 3.13.5
+
+Testes atuais (27 originais + 5 novos):
+test_dados_configuraveis (test_distribuicao.Distribuicao.test_dados_configuraveis) ... ok
+test_http_distribuicao (test_distribuicao.Distribuicao.test_http_distribuicao) ... ok
+test_icone (test_distribuicao.Distribuicao.test_icone) ... ok
+test_paginas (test_distribuicao.Distribuicao.test_paginas) ... ok
+test_relatorio (test_distribuicao.Distribuicao.test_relatorio) ... ok
+test_audio (test_v2.TestV2.test_audio) ... ok
+test_cross (test_v2.TestV2.test_cross) ... ok
+test_csv (test_v2.TestV2.test_csv) ... ok
+test_db (test_v2.TestV2.test_db) ... ok
+test_familias (test_v2.TestV2.test_familias) ... ok
+test_graph (test_v2.TestV2.test_graph) ... ok
+test_image (test_v2.TestV2.test_image) ... ok
+test_random_noise (test_v2.TestV2.test_random_noise) ... ok
+test_video (test_v2.TestV2.test_video) ... ok
+test_compose_security (test_v22.TestV22.test_compose_security) ... ok
+test_compose_simultaneous (test_v22.TestV22.test_compose_simultaneous) ... ok
+test_composition (test_v22.TestV22.test_composition) ... ok
+test_dimensions (test_v22.TestV22.test_dimensions) ... ok
+test_distinct_conflicts (test_v22.TestV22.test_distinct_conflicts) ... ok
+test_keyword (test_v22.TestV22.test_keyword) ... ok
+test_metric_validation (test_v22.TestV22.test_metric_validation) ... ok
+test_names_immutable (test_v22.TestV22.test_names_immutable) ... ok
+test_research_families (test_v22.TestV22.test_research_families) ... ok
+test_root_dimension (test_v22.TestV22.test_root_dimension) ... ok
+test_challenge (test_v23.TestV23.test_challenge) ... ok
+test_concepts (test_v23.TestV23.test_concepts) ... ok
+test_dynamic (test_v23.TestV23.test_dynamic) ... ok
+test_exact (test_v23.TestV23.test_exact) ... ok
+test_overflow (test_v23.TestV23.test_overflow) ... ok
+test_pareto (test_v23.TestV23.test_pareto) ... ok
+test_sparse (test_v23.TestV23.test_sparse) ... ok
+test_units (test_v23.TestV23.test_units) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.079s
+
+OK
+
+Testes legados CPU:
+test_periodo_com_passeio_aleatorio (test_motores_v28_1.TestMCR31.test_periodo_com_passeio_aleatorio) ... ok
+test_ruido_nao_e_periodo (test_motores_v28_1.TestMCR31.test_ruido_nao_e_periodo) ... ok
+test_celsius_com_erro_do_modelo (test_motores_v28_1.TestMFO.test_celsius_com_erro_do_modelo) ... ok
+test_divisao_zero (test_motores_v28_1.TestMFO.test_divisao_zero) ... ok
+test_nao_comutatividade (test_motores_v28_1.TestMFO.test_nao_comutatividade) ... ok
+test_poucos_exemplos (test_motores_v28_1.TestMFO.test_poucos_exemplos) ... ok
+test_racional_por_enumeracao (test_motores_v28_1.TestMFO.test_racional_por_enumeracao) ... ok
+test_sintese_linear (test_motores_v28_1.TestMFO.test_sintese_linear) ... ok
+test_custo_negativo (test_motores_v28_1.TestMRC.test_custo_negativo) ... ok
+test_limite_expansoes (test_motores_v28_1.TestMRC.test_limite_expansoes) ... ok
+test_meta_inatingivel (test_motores_v28_1.TestMRC.test_meta_inatingivel) ... ok
+test_meta_ja_satisfeita (test_motores_v28_1.TestMRC.test_meta_ja_satisfeita) ... ok
+test_plano_custo_minimo (test_motores_v28_1.TestMRC.test_plano_custo_minimo) ... ok
+test_precondicao_ausente (test_motores_v28_1.TestMRC.test_precondicao_ausente) ... ok
+test_sintese_receita (test_motores_v28_1.TestMRC.test_sintese_receita) ... ok
+test_conflito (test_motores_v28_1.TestMRE.test_conflito) ... ok
+test_conteudo_adulterado_perde_autorizacao (test_motores_v28_1.TestMRE.test_conteudo_adulterado_perde_autorizacao) ... ok
+test_dado_ausente_nao_e_falso (test_motores_v28_1.TestMRE.test_dado_ausente_nao_e_falso) ... ok
+test_inducao_bissexto_com_excecao (test_motores_v28_1.TestMRE.test_inducao_bissexto_com_excecao) ... ok
+test_nao_aprova_candidato (test_motores_v28_1.TestMRE.test_nao_aprova_candidato) ... ok
+test_prioridade_seguranca (test_motores_v28_1.TestMRE.test_prioridade_seguranca) ... ok
+test_regra_aplicavel (test_motores_v28_1.TestMRE.test_regra_aplicavel) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.317s
+
+OK
+
+Outras verificações realizadas:
+- Python desktop.py/server.py: compilação sintática OK.
+- JavaScript da interface local e site: node --check OK.
+- Dois workflows: leitura YAML OK (não executados no GitHub).
+- Duas páginas HTML: estrutura e links locais verificados.
+- Ícone ICO com tamanhos 16 a 256, PNG, rota HTTP e cópia equivalente.
+- Rota de relatório reorganizada, cálculo HTTP, rejeição de Origin externo e banco em diretório configurável testados.
+Arquivos originais preservados byte a byte: 896
+Alterações intencionais: ['fabrica/__init__.py', 'fabrica/index.html', 'fabrica/server.py', 'fabrica/storage.py']
+Ausentes: []
+
+Pendências: compilação EXE e Setup, testes de instalação/desinstalação e visual Windows, WebView2 e CUDA. Não foi executada nova rodada de 100 mil ciclos. Nenhum GitHub foi alterado.

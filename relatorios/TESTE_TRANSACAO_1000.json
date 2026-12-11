@@ -1,0 +1,7 @@
+{
+  "cenarios": 1000,
+  "falhas_injetadas": "antes e depois da troca, além de sucesso; instalação nova e atualização",
+  "falhas_na_expectativa": 0,
+  "dados_preservados": 1000,
+  "limite": "Verificação da transação de arquivos com teste simulado; não instalação de dependências ou GUI."
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+dados/
+*.sqlite3*
+.env
+build/
+dist/
+release/
+*.spec
+smoke-*.txt
+.pytest_cache/
+# Acervo integral entregue no ZIP; revisar licenças antes de publicar.
+/acervo_preservado/
+/instalador/bootstrap/payload.zip
+/instaladores/
+*.log

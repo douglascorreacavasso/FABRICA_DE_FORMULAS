@@ -1,0 +1,14 @@
+test_audio (test_v2.TestV2.test_audio) ... ok
+test_cross (test_v2.TestV2.test_cross) ... ok
+test_csv (test_v2.TestV2.test_csv) ... ok
+test_db (test_v2.TestV2.test_db) ... ok
+test_familias (test_v2.TestV2.test_familias) ... ok
+test_graph (test_v2.TestV2.test_graph) ... ok
+test_image (test_v2.TestV2.test_image) ... ok
+test_random_noise (test_v2.TestV2.test_random_noise) ... ok
+test_video (test_v2.TestV2.test_video) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.251s
+
+OK

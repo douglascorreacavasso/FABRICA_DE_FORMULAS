@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Se mencionar este software, cite o projeto e seu autor."
+title: "Fábrica de Fórmulas"
+type: software
+version: 2.4.4
+authors:
+  - family-names: Corrêa Cavasso
+    given-names: Douglas
+    email: douglas.cavasso@gmail.com

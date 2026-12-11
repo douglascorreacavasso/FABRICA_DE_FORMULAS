@@ -1,0 +1,5 @@
+5000/20000
+10000/20000
+15000/20000
+20000/20000
+{"versao": "2.3", "ciclos_solicitados": 20000, "ciclos_executados": 20000, "semente": 230102, "especialistas": {"aritmetica": {"executados": 20000, "falhas": 0}, "equivalencia": {"executados": 20000, "falhas": 0}, "precisao_extrema": {"executados": 20000, "falhas": 0}, "pareto": {"executados": 20000, "falhas": 0}, "contraexemplos": {"executados": 20000, "falhas": 0}, "dominio_seguranca": {"executados": 2000, "falhas": 0}, "isolamento": {"executados": 2000, "falhas": 0}, "descoberta_esparsa": {"executados": 100, "falhas": 0}, "dimensional": {"executados": 40, "falhas": 0}, "memoria": {"executados": 40, "falhas": 0}, "dinamica": {"executados": 20, "falhas": 0}}, "participacoes": 104200, "falhas": [], "sha256_trilha": "af0a2d088f84dc23b512483d4ea71064c639288be5257c2fc8bd093239fb19fb", "segundos": 14.361, "metodo": "Verificadores programáticos; 5 verificações por ciclo; testes especializados periódicos; interrupção em falha; sem autocorreção LLM."}

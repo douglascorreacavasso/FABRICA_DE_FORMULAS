@@ -1,0 +1,38 @@
+test_dados_configuraveis (test_distribuicao.Distribuicao.test_dados_configuraveis) ... ok
+test_guia_sem_gravacao (test_distribuicao.Distribuicao.test_guia_sem_gravacao) ... ok
+test_http_distribuicao (test_distribuicao.Distribuicao.test_http_distribuicao) ... ok
+test_icone (test_distribuicao.Distribuicao.test_icone) ... ok
+test_paginas (test_distribuicao.Distribuicao.test_paginas) ... ok
+test_relatorio (test_distribuicao.Distribuicao.test_relatorio) ... ok
+test_audio (test_v2.TestV2.test_audio) ... ok
+test_cross (test_v2.TestV2.test_cross) ... ok
+test_csv (test_v2.TestV2.test_csv) ... ok
+test_db (test_v2.TestV2.test_db) ... ok
+test_familias (test_v2.TestV2.test_familias) ... ok
+test_graph (test_v2.TestV2.test_graph) ... ok
+test_image (test_v2.TestV2.test_image) ... ok
+test_random_noise (test_v2.TestV2.test_random_noise) ... ok
+test_video (test_v2.TestV2.test_video) ... ok
+test_compose_security (test_v22.TestV22.test_compose_security) ... ok
+test_compose_simultaneous (test_v22.TestV22.test_compose_simultaneous) ... ok
+test_composition (test_v22.TestV22.test_composition) ... ok
+test_dimensions (test_v22.TestV22.test_dimensions) ... ok
+test_distinct_conflicts (test_v22.TestV22.test_distinct_conflicts) ... ok
+test_keyword (test_v22.TestV22.test_keyword) ... ok
+test_metric_validation (test_v22.TestV22.test_metric_validation) ... ok
+test_names_immutable (test_v22.TestV22.test_names_immutable) ... ok
+test_research_families (test_v22.TestV22.test_research_families) ... ok
+test_root_dimension (test_v22.TestV22.test_root_dimension) ... ok
+test_challenge (test_v23.TestV23.test_challenge) ... ok
+test_concepts (test_v23.TestV23.test_concepts) ... ok
+test_dynamic (test_v23.TestV23.test_dynamic) ... ok
+test_exact (test_v23.TestV23.test_exact) ... ok
+test_overflow (test_v23.TestV23.test_overflow) ... ok
+test_pareto (test_v23.TestV23.test_pareto) ... ok
+test_sparse (test_v23.TestV23.test_sparse) ... ok
+test_units (test_v23.TestV23.test_units) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 3.407s
+
+OK

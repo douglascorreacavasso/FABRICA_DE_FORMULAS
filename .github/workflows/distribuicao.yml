@@ -1,0 +1,103 @@
+name: Compilar e homologar distribuição nativa
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025, ubuntu-24.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Windows - preparar e testar instalador pré-compilado
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Falha Inno Setup' }
+          ./instalador/build.ps1 -TestInstaller -TestUI
+          if ($LASTEXITCODE -ne 0) { throw 'Build falhou' }
+      - name: Linux - dependências do runner
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libasound2t64
+      - name: Linux - compilar e testar pacote instalado
+        if: runner.os == 'Linux'
+        run: |
+          xvfb-run -a python instalador/build_native.py
+          export XDG_DATA_HOME="$RUNNER_TEMP/ff usuário"
+          xvfb-run -a bash release/FabricaDeFormulas-Linux-x64.sh --no-launch
+          xvfb-run -a "$XDG_DATA_HOME/FabricaDeFormulas/app/FabricaDeFormulas" --ui-smoke-test --smoke-output "$RUNNER_TEMP/ui.txt"
+          grep '^OK:' "$RUNNER_TEMP/ui.txt"
+          mkdir -p "$XDG_DATA_HOME/FabricaDeFormulas/dados"; echo preserve > "$XDG_DATA_HOME/FabricaDeFormulas/dados/teste"
+          xvfb-run -a bash release/FabricaDeFormulas-Linux-x64.sh --no-launch
+          printf 's\n' | bash desinstalar.sh
+          test -f "$XDG_DATA_HOME/FabricaDeFormulas/dados/teste"
+          test ! -e "$XDG_DATA_HOME/FabricaDeFormulas/app"
+      - name: macOS - compilar e testar pacote instalado
+        if: runner.os == 'macOS'
+        run: |
+          python instalador/build_native.py
+          if [ "$(uname -m)" = arm64 ]; then name=arm64; else name=x64; fi
+          bash "release/FabricaDeFormulas-macOS-$name.command" --no-launch
+          "$HOME/Applications/FabricaDeFormulas.app/Contents/MacOS/FabricaDeFormulas" --ui-smoke-test --smoke-output "$RUNNER_TEMP/ui.txt"
+          grep '^OK:' "$RUNNER_TEMP/ui.txt"
+          mkdir -p "$HOME/Library/Application Support/FabricaDeFormulas/dados"; echo preserve > "$HOME/Library/Application Support/FabricaDeFormulas/dados/teste"
+          bash "release/FabricaDeFormulas-macOS-$name.command" --no-launch
+          printf 's\n' | bash desinstalar.sh
+          test -f "$HOME/Library/Application Support/FabricaDeFormulas/dados/teste"
+          test ! -e "$HOME/Applications/FabricaDeFormulas.app"
+      - name: Registrar evidência do job nativo
+        shell: bash
+        run: python instalador/release_gate.py proof --source release --runner '${{ matrix.os }}' --commit "$GITHUB_SHA" --version "$(cat VERSION)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            release/FabricaDeFormulas-*
+            release/proof.json
+          if-no-files-found: error
+  gate:
+    needs: native
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: native-artifacts
+      - run: python instalador/release_gate.py collect --source native-artifacts --destination approved --commit "$GITHUB_SHA" --version "$(cat VERSION)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribuicao-homologada-ci
+          path: approved/
+          if-no-files-found: error
+  publish:
+    needs: gate
+    if: startsWith(github.ref, 'refs/tags/v') && vars.FF_RELEASE_APPROVED_SHA == github.sha
+    environment: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribuicao-homologada-ci
+          path: approved
+      - name: Publicar somente os binários do mesmo commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+          gh release create "$GITHUB_REF_NAME" approved/* --verify-tag --title "Fábrica de Fórmulas $GITHUB_REF_NAME" --notes "Pacotes pré-compilados aprovados pela matriz de CI nativa. Consulte SHA256SUMS.txt. FF-NATIVE-CI: $GITHUB_SHA"

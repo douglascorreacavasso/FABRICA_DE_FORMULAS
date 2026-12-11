@@ -1,0 +1,57 @@
+{
+  "versao": "2.3",
+  "ciclos_solicitados": 100000,
+  "ciclos_executados": 45000,
+  "semente": 230100,
+  "especialistas": {
+    "aritmetica": {
+      "executados": 45000,
+      "falhas": 0
+    },
+    "equivalencia": {
+      "executados": 45000,
+      "falhas": 0
+    },
+    "precisao_extrema": {
+      "executados": 45000,
+      "falhas": 0
+    },
+    "pareto": {
+      "executados": 45000,
+      "falhas": 0
+    },
+    "contraexemplos": {
+      "executados": 45000,
+      "falhas": 0
+    },
+    "dominio_seguranca": {
+      "executados": 4500,
+      "falhas": 0
+    },
+    "isolamento": {
+      "executados": 4500,
+      "falhas": 0
+    },
+    "descoberta_esparsa": {
+      "executados": 225,
+      "falhas": 0
+    },
+    "dimensional": {
+      "executados": 90,
+      "falhas": 0
+    },
+    "memoria": {
+      "executados": 90,
+      "falhas": 0
+    },
+    "dinamica": {
+      "executados": 45,
+      "falhas": 0
+    }
+  },
+  "participacoes": 234450,
+  "falhas": [],
+  "sha256_trilha": "fd3d9ee16aaaf24d62eb6dc29369beea3e32da7e02d3e13257a42d086d223112",
+  "segundos": 31.018,
+  "metodo": "Verificadores programáticos; 5 verificações por ciclo; testes especializados periódicos; interrupção em falha; sem autocorreção LLM."
+}

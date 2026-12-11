@@ -1,0 +1,24 @@
+127.0.0.1 - - [11/Dec/2026 10:59:00] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:59:00] "GET /api/library HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:59:00] "POST /api/evaluate HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "POST /api/discover HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "GET /api/library HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "POST /api/compose HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "POST /api/dimensions HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "POST /api/dimensions HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "GET /api/library HTTP/1.1" 403 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "POST /api/evaluate HTTP/1.1" 403 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "GET /api/audit HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 10:59:01] "GET /invalid HTTP/1.1" 404 -
+PASS / 200
+PASS /api/library 200
+PASS /api/evaluate 200
+PASS /api/discover 200
+PASS /api/library 200
+PASS /api/compose 200
+PASS /api/dimensions 200
+PASS /api/dimensions 400
+PASS /api/library 403
+PASS /api/evaluate 403
+PASS /api/audit 200
+PASS /invalid 404

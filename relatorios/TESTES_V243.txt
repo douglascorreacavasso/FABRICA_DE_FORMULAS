@@ -1,0 +1,6 @@
+EXEC: ['/opt/pyvenv/bin/python', '-c', 'raise SystemExit(7)']
+EXEC: ['/opt/pyvenv/bin/python', '-c', 'import time;time.sleep(4)']
+----------------------------------------------------------------------
+Ran 43 tests in 4.488s
+
+OK

@@ -1,0 +1,63 @@
+{
+  "versao": "2.2",
+  "ciclos_solicitados": 1000,
+  "ciclos_executados": 1000,
+  "semente": 221250,
+  "especialistas": {
+    "aritmetica": {
+      "executados": 1000,
+      "falhas": 0
+    },
+    "composicao": {
+      "executados": 1000,
+      "falhas": 0
+    },
+    "dimensoes": {
+      "executados": 1000,
+      "falhas": 0
+    },
+    "isolamento": {
+      "executados": 1000,
+      "falhas": 0
+    },
+    "seguranca": {
+      "executados": 1000,
+      "falhas": 0
+    },
+    "dominio": {
+      "executados": 1000,
+      "falhas": 0
+    },
+    "precisao": {
+      "executados": 1000,
+      "falhas": 0
+    },
+    "ingestao": {
+      "executados": 1000,
+      "falhas": 0
+    },
+    "descoberta": {
+      "executados": 40,
+      "falhas": 0
+    },
+    "persistencia": {
+      "executados": 10,
+      "falhas": 0
+    }
+  },
+  "participacoes": 8050,
+  "falhas": [],
+  "familias_descoberta": {
+    "completa_0": 2,
+    "linear_rapida": 30,
+    "completa_1": 2,
+    "completa_2": 2,
+    "completa_3": 1,
+    "completa_4": 1,
+    "completa_5": 1,
+    "completa_6": 1
+  },
+  "sha256_trilha": "e895b63840ab2c5e5a9c75139684dbc65caaa104b5fd5d16051d63d6810ed631",
+  "segundos": 1.774,
+  "metodo": "Verificadores programáticos; semente reproduzível; não LLMs; descoberta integral a cada 100 ciclos e rápida a cada 25."
+}

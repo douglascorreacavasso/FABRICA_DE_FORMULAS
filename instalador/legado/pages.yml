@@ -1,0 +1,31 @@
+name: Publicar página do projeto
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: vars.FF_HOMOLOGADO == '2.4.3'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Preparar site sem dados ou código privado
+        run: |
+          mkdir -p site
+          cp index.html index.js instalacao.html Instalar-Windows-x64.exe Instalar-Linux.sh Instalar-macOS.command SHA256SUMS.txt site/
+          cp -r assets site/
+          printf 'window.FABRICA_REPO="%s";\n' "$GITHUB_REPOSITORY" > site/assets/site-config.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment

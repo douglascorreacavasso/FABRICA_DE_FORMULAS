@@ -1,0 +1,64 @@
+{
+  "versao": "2.3",
+  "ciclos_solicitados": 1000,
+  "ciclos_executados": 1,
+  "semente": 230100,
+  "especialistas": {
+    "aritmetica": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "equivalencia": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "precisao_extrema": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "pareto": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "contraexemplos": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "dominio_seguranca": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "isolamento": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "descoberta_esparsa": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "dimensional": {
+      "executados": 1,
+      "falhas": 1
+    },
+    "memoria": {
+      "executados": 1,
+      "falhas": 0
+    },
+    "dinamica": {
+      "executados": 1,
+      "falhas": 0
+    }
+  },
+  "participacoes": 11,
+  "falhas": [
+    {
+      "ciclo": 1,
+      "especialista": "dimensional",
+      "tipo": "ValueError",
+      "erro": "Nenhuma candidata esparsa dentro do orçamento/restrições."
+    }
+  ],
+  "sha256_trilha": "aeddfb6a5c88231b5c1be1d2d69201a30455ba89ab31fea416b036ab4cbf337e",
+  "segundos": 0.023,
+  "metodo": "Verificadores programáticos; 5 verificações por ciclo; testes especializados periódicos; interrupção em falha; sem autocorreção LLM."
+}

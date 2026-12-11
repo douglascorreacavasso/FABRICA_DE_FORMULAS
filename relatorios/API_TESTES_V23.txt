@@ -1,0 +1,11 @@
+OK /
+OK /api/equivalence
+OK /api/discover
+OK /api/concepts
+OK /api/library
+OK /api/challenge
+OK /api/dynamics
+OK /api/audit
+OK /api/evaluate
+OK /api/compose
+OK /api/dimensions

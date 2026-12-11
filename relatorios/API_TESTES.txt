@@ -1,0 +1,2 @@
+8 cenários HTTP aprovados: página, descoberta, biblioteca, cálculo, extração, relatório, origem inválida e expressão proibida.
+Chromium: ERR_BLOCKED_BY_ADMINISTRATOR na navegação local; interação visual não homologada.

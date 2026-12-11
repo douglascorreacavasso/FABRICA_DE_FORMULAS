@@ -1,0 +1,29 @@
+name: Compilar e testar instalador Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+      - name: Compilar e testar EXE, instalação e desinstalação
+        shell: pwsh
+        run: ./instalador/build.ps1 -TestInstaller -TestUI
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FabricaDeFormulas-Windows-x64
+          path: |
+            release/FabricaDeFormulas-Setup-x64.exe
+            release/SHA256SUMS.txt
+            smoke-windows.txt
+            smoke-installed.txt
+            smoke-ui-windows.txt
+          if-no-files-found: error

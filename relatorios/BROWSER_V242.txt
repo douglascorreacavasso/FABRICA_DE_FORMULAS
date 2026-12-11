@@ -1,0 +1,17 @@
+OK initial workspace, separate modes and retained input/results
+calc ✓ Resultado esperado confirmado
+linear ✓ Resultado esperado confirmado
+square ✓ Resultado esperado confirmado
+compose ✓ Resultado esperado confirmado
+equal ✓ Resultado esperado confirmado
+challenge ✓ Resultado esperado confirmado
+units ✓ Resultado esperado confirmado
+badunits ✓ Resultado esperado confirmado
+text ✓ Resultado esperado confirmado
+graph ✓ Resultado esperado confirmado
+image ✓ Resultado esperado confirmado
+audio ✓ Resultado esperado confirmado
+video ✓ Resultado esperado confirmado
+repeat ✓ Resultado esperado confirmado
+dynamic ✓ Resultado esperado confirmado
+OK browser

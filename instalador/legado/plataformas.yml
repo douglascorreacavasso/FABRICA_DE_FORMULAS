@@ -1,0 +1,70 @@
+name: Homologar instaladores multiplataforma
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025, ubuntu-24.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@v4
+      - name: Windows - verificar e instalar pelo EXE entregue
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $exe=Join-Path $PWD 'Instalar-Windows-x64.exe'
+          . ./instalador/bootstrap/process.ps1
+          if ('${{ matrix.os }}' -eq 'windows-2025') { $env:FF_FORCE_PRIVATE_RUNTIME='1' }
+          foreach ($mode in @('--verify-payload','--no-launch')) {
+            $null=Run-Native $exe @($mode) 10800
+          }
+          cmd /c VERIFICAR_WINDOWS.bat
+          if ($LASTEXITCODE -ne 0) { throw 'Verificação falhou' }
+          $null=Run-Native "$env:LOCALAPPDATA\Programs\FabricaDeFormulas\FabricaDeFormulas.exe" @('--ui-smoke-test','--smoke-output','smoke-ui.txt') 120
+          if (!(Test-Path smoke-ui.txt)) { throw 'UI nativa falhou' }
+          & "$env:LOCALAPPDATA\Programs\FabricaDeFormulas\desinstalar.ps1"
+      - name: Linux - verificar, instalar e executar
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          bash Instalar-Linux.sh --verify-payload
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth
+          xvfb-run -a bash Instalar-Linux.sh --no-launch
+          bash verificar.sh
+          timeout 120 xvfb-run -a "$HOME/.local/share/FabricaDeFormulas/app/FabricaDeFormulas" --ui-smoke-test --smoke-output "$PWD/smoke-ui.txt"
+          test -s smoke-ui.txt
+          printf 's\n' | bash desinstalar.sh
+      - name: macOS - verificar, instalar e executar
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          bash Instalar-macOS.command --verify-payload
+          bash Instalar-macOS.command --no-launch
+          bash verificar.sh
+          "$HOME/Applications/FabricaDeFormulas.app/Contents/MacOS/FabricaDeFormulas" --ui-smoke-test --smoke-output "$PWD/smoke-ui.txt"
+          test -s smoke-ui.txt
+          printf 's\n' | bash desinstalar.sh
+      - name: Evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homologacao-${{ matrix.os }}
+          path: |
+            smoke-ui.txt
+            ~/Library/Application Support/FabricaDeFormulas/install.log
+            ~/.local/share/FabricaDeFormulas/install.log
+            ~/AppData/Local/FabricaDeFormulas/install.log
+            ~/AppData/Local/FabricaDeFormulas/build-detail.log
+            ~/AppData/Local/FabricaDeFormulas/python-*.log
+            ~/.local/share/FabricaDeFormulas/build-detail.log
+            ~/Library/Application Support/FabricaDeFormulas/build-detail.log
+          if-no-files-found: warn

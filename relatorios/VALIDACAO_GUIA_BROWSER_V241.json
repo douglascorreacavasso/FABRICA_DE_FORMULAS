@@ -1,0 +1,97 @@
+{
+  "cenarios": [
+    {
+      "id": "calc",
+      "resultado": "✓ Resultado esperado confirmado\n\nValores calculados: 7, 11\n\nTempo: 7 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "linear",
+      "resultado": "✓ Resultado esperado confirmado\n\nExpressão encontrada (coeficientes arredondados apenas para leitura): (1)*(1)+(2)*(x)\n\nTreinamento\n100%\nSeleção\n100%\nTeste independente\n100%\nEntrada x\tEsperado\tEncontrado\n31\t63\t63\n32\t65\t65\n33\t67\t67\nTrês entradas inéditas, fora da tabela de exemplo.Tempo: 26 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "square",
+      "resultado": "✓ Resultado esperado confirmado\n\nExpressão encontrada (coeficientes arredondados apenas para leitura): (1)*(x**2)\n\nTreinamento\n100%\nSeleção\n100%\nTeste independente\n100%\nEntrada x\tEsperado\tEncontrado\n31\t961\t961\n32\t1024\t1024\n33\t1089\t1089\nTrês entradas inéditas, fora da tabela de exemplo.Tempo: 24 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "compose",
+      "resultado": "✓ Resultado esperado confirmado\n\nExpressão encontrada (coeficientes arredondados apenas para leitura): 2 * x ** 2 + 1\n\nTempo: 10 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "equal",
+      "resultado": "✓ Resultado esperado confirmado\n\nAs expressões são formalmente equivalentes.\n\nTempo: 6 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "challenge",
+      "resultado": "✓ Resultado esperado confirmado\n\nContraexemplos encontrados: 1\n\nTempo: 9 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "units",
+      "resultado": "✓ Resultado esperado confirmado\n\nDimensões: M=0 · L=1 · T=-1 · I=0 · K=0 · N=0 · J=0\n\nTempo: 4 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "badunits",
+      "resultado": "✓ Resultado esperado confirmado\n\nSoma/subtração com dimensões incompatíveis.\n\nTempo: 4 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "text",
+      "resultado": "✓ Resultado esperado confirmado\n\ncaracteres: 13 · palavras: 3 · palavras distintas: 2 · linhas: 1\n\nTempo: 4 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "graph",
+      "resultado": "✓ Resultado esperado confirmado\n\nnos: 3 · arestas: 2 · arestas distintas: 2 · grau saida medio: 0.6666666666666666\n\nTempo: 3 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "image",
+      "resultado": "✓ Resultado esperado confirmado\n\nlargura: 8 · altura: 6 · pixels: 48 · media r: 160 · media g: 90 · media b: 30 · contraste: 53.124591501697424\n\nTempo: 13 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "audio",
+      "resultado": "✓ Resultado esperado confirmado\n\nduracao: 0.1 · taxa hz: 8000 · canais: 1 · rms: 0.25\n\nTempo: 5 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "video",
+      "resultado": "✓ Resultado esperado confirmado\n\nfps: 5 · quadros amostrados: 20 · brilho medio: 128 · variacao brilho: 0\n\nTempo: 74 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "repeat",
+      "resultado": "✓ Resultado esperado confirmado\n\nSão necessárias pelo menos 12 entradas distintas.\n\nTempo: 4 ms · Verificação automática aprovada",
+      "passou": true
+    },
+    {
+      "id": "dynamic",
+      "resultado": "✓ Resultado esperado confirmado\n\nEquação encontrada: (-0.40000000000000019)*(x)\n\nTempo: 17 ms · Verificação automática aprovada",
+      "passou": true
+    }
+  ],
+  "passaram": 15,
+  "total": 15,
+  "outros": [
+    "abertura direta no laboratório",
+    "simulador antes de qualquer aula",
+    "dois modos separados no topo",
+    "retorno à ferramenta com dados e resultado intactos",
+    "resumo real de fórmula",
+    "progresso restaurado",
+    "download JSON",
+    "biblioteca sem gravação em teste guiado",
+    "descoberta manual salva",
+    "variação",
+    "responsividade 390/768/1440",
+    "3 temas",
+    "sem erros JS",
+    "transporte de teste via ponte Python para API HTTP real; navegação localhost bloqueada pela política Chromium; armazenamento simulado no harness"
+  ]
+}
