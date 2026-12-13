@@ -21,4 +21,14 @@ function navigate(name){const previous=currentView;const next=FFNavigation.trans
 document.querySelectorAll('nav button[data-view]').forEach(b=>b.onclick=()=>navigate(b.dataset.view));$('lessonmode').onclick=()=>navigate('lesson');$('returnwork').onclick=()=>navigate(lastWorkspace);
 $('theme').onchange=()=>{document.documentElement.dataset.theme=$('theme').value;try{localStorage.setItem('tema-formulas',$('theme').value)}catch(_){}};let t;try{t=localStorage.getItem('tema-formulas')}catch(_){}if(['dark','light','neon'].includes(t)){$('theme').value=t;document.documentElement.dataset.theme=t}$('radius').oninput=()=>{let r=Number($('radius').value);show('rval',r);show('area','Área: '+(Math.PI*r*r).toLocaleString('pt-BR',{maximumFractionDigits:3}));$('circle').setAttribute('r',r*8)};
 $('eqrun').onclick=()=>action('eqrun','eqout',async()=>show('eqout',await api('/api/equivalence',{a:$('eqa').value,b:$('eqb').value,names:$('eqnames').value.split(',').map(v=>v.trim())})));$('chrun').onclick=()=>action('chrun','chout',async()=>show('chout',await api('/api/challenge',JSON.parse($('chdata').value))));$('srun').onclick=()=>action('srun','sout',async()=>show('sout',await api('/api/discover',{csv:$('csv').value,target:$('target').value,strategy:'sparse',units:JSON.parse($('sunits').value),target_units:JSON.parse($('starget').value)})));$('dyrun').onclick=()=>action('dyrun','dyout',async()=>show('dyout',await api('/api/dynamics',JSON.parse($('dydata').value))));$('corun').onclick=()=>action('corun','coout',async()=>show('coout',await api('/api/concepts')));
-</script><script src="/guide.js"></script></body></html>
+</script><script src="/guide.js"></script><script id="aviso-so-no-computador">/* programa local: fora do proprio PC, manda para o aviso */
+(function(){
+  try{
+    var h = location.hostname;
+    if (!h || h === '127.0.0.1' || h === 'localhost' || h === '[::1]' || h === '::1') return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    location.replace('aviso-so-no-computador.html');
+  }catch(e){}
+})();
+</script>
+</body></html>
