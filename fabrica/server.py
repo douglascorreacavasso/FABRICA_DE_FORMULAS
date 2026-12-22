@@ -7,6 +7,12 @@ from .inputs import csv_data,features
 from .storage import save,listing,ROOT,concepts
 from .runtime import LocalServer,host_allowed,origin_allowed,body_length
 from .research23 import discover_sparse,equivalence,challenge,dynamics
+from .storage import DB
+from .uso_do_grafo import UsoDoGrafo
+
+# Aprendizado de uso ao lado do banco de fórmulas; o banco de fórmulas não muda.
+USO=UsoDoGrafo(Path(DB).with_name('grafo-aprendizado.sqlite'),'Fábrica de Fórmulas')
+METODOS=('discover','compose','dimensions','equivalence','challenge','dynamics','features')
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
@@ -27,6 +33,7 @@ class Handler(BaseHTTPRequestHandler):
             name='icone.png' if self.path=='/icone.png' else 'icone.ico'; self.reply(200,(Path(__file__).parent/name).read_bytes(),'image/png' if name.endswith('png') else 'image/x-icon')
         elif self.path=='/api/library':self.reply(200,listing())
         elif self.path=='/api/concepts':self.reply(200,concepts())
+        elif self.path=='/api/learning':self.reply(200,{'sugestoes':USO.sugerir('dados'),'eventos':USO.exportar_mnemos()})
         elif self.path=='/api/audit':
             p=ROOT/'relatorios'/'RELATORIO_CICLOS.json'; p=p if p.exists() else ROOT/'RELATORIO_CICLOS.json';self.reply(200,json.loads(p.read_text(encoding='utf-8')) if p.exists() else {})
         else:self.reply(404,{'erro':'Rota inexistente'})
@@ -47,6 +54,7 @@ class Handler(BaseHTTPRequestHandler):
                 if d.get('strategy')=='sparse':h=discover_sparse(X,y,n,seed=int(d.get('seed',42)),units=d.get('units'),target_units=d.get('target_units'))
                 else:h=discover(X,y,n,seed=int(d.get('seed',42)),advanced=d.get('advanced',True) is True)
                 if d.get('persist', True) is not False: h['id']=save(h)
+                USO.passo('descobrir:'+('esparsa' if d.get('strategy')=='sparse' else 'busca'),h.get('estado')=='validada_empiricamente',origem='dados',destino=str(h.get('estado') or 'sem_estado'))
                 self.reply(200,h)
             elif self.path=='/api/evaluate':
                 import numpy as np
@@ -59,7 +67,9 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path=='/api/features':self.reply(200,features(d['name'],base64.b64decode(d['data'],validate=True)))
             else:self.reply(404,{'erro':'Rota inexistente'})
         except (BrokenPipeError,ConnectionResetError,TimeoutError): return
-        except Exception as e:self.reply(400,{'erro':str(e)[:500] or type(e).__name__})
+        except Exception as e:
+            if self.path[5:] in METODOS:USO.passo(self.path[5:],False,origem='dados',destino='recusado')
+            self.reply(400,{'erro':str(e)[:500] or type(e).__name__})
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8765);p.add_argument('--no-browser',action='store_true');a=p.parse_args(); s=LocalServer(('127.0.0.1',a.port),Handler);url=f'http://127.0.0.1:{s.server_address[1]}';print(url,flush=True)
