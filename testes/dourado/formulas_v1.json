@@ -1,0 +1,33 @@
+{
+ "casos": {
+  "cruz": [
+   "validada_empiricamente",
+   "(3)*(x*z)+(1)*(z*z)"
+  ],
+  "exp": [
+   "validada_empiricamente",
+   "(2)*(exp(x))"
+  ],
+  "inv": [
+   "validada_empiricamente",
+   "(7)*(1/(x+(2)))"
+  ],
+  "log": [
+   "validada_empiricamente",
+   "(3)*(log(x))"
+  ],
+  "quad": [
+   "validada_empiricamente",
+   "(-2)*(1)+(3)*(x)+(1)*(x**2)"
+  ],
+  "raiz": [
+   "validada_empiricamente",
+   "(1)*(1)+(1)*(sqrt(x))"
+  ],
+  "sen": [
+   "validada_empiricamente",
+   "(1)*(1)+(1)*(sin(2*x))"
+  ]
+ },
+ "versao_payload": 1
+}
