@@ -86,33 +86,40 @@ def run(args):
             if sys.platform == 'win32':
                 native_check.update(icon=bool(window.native.Icon.Handle.ToInt64()),taskbar=bool(window.native.ShowInTaskbar and window.native.ShowIcon))
         window.events.before_show += before_show
+        def page_js(body):
+            # evaluate_js usa eval(), que a CSP do servidor local proíbe; run_js executa o código direto.
+            raw = window.run_js("(function(){try{var v=(function(){"+body+"})();return JSON.stringify({ok:true,value:v===undefined?null:v})}catch(e){return JSON.stringify({ok:false,error:String(e)})}})()")
+            if not raw: raise RuntimeError('Janela não respondeu ao teste')
+            answer = json.loads(raw) if isinstance(raw, str) else raw
+            if not answer['ok']: raise RuntimeError('Erro na página: '+answer['error'])
+            return answer['value']
         def ui_probe():
             try:
                 deadline = time.monotonic() + 90
                 while time.monotonic() < deadline:
-                    if window.evaluate_js("document.querySelectorAll('.scenario-card').length") == 15: break
+                    if page_js("return document.querySelectorAll('.scenario-card').length") == 15: break
                     time.sleep(.25)
                 else: raise RuntimeError('Guia não carregou')
                 if sys.platform == 'win32': assert native_check['icon'] and native_check['taskbar'], native_check
-                assert window.evaluate_js("!document.getElementById('lab').hidden && document.getElementById('guide').hidden && document.getElementById('lesson').hidden")
-                window.evaluate_js("document.getElementById('lessonmode').click()")
-                assert window.evaluate_js("!document.getElementById('lesson').hidden")
-                window.evaluate_js("document.getElementById('returnwork').click()")
-                assert window.evaluate_js("!document.getElementById('lab').hidden")
-                window.evaluate_js("document.getElementById('quickhelp').click()")
+                assert page_js("return !document.getElementById('lab').hidden && document.getElementById('guide').hidden && document.getElementById('lesson').hidden")
+                page_js("document.getElementById('lessonmode').click()")
+                assert page_js("return !document.getElementById('lesson').hidden")
+                page_js("document.getElementById('returnwork').click()")
+                assert page_js("return !document.getElementById('lab').hidden")
+                page_js("document.getElementById('quickhelp').click()")
                 for scenario in ('calc','linear','square','compose','equal','challenge','units','badunits','text','graph','image','audio','video','repeat','dynamic'):
-                    window.evaluate_js("document.querySelector('[data-scenario=\""+scenario+"\"]').click();document.getElementById('wizNext').click();document.getElementById('wizNext').click();document.querySelector('#wizBody button.gold').click()")
+                    page_js("document.querySelector('[data-scenario=\""+scenario+"\"]').click();document.getElementById('wizNext').click();document.getElementById('wizNext').click();document.querySelector('#wizBody button.gold').click()")
                     limit = min(deadline, time.monotonic()+20)
                     while time.monotonic() < limit:
-                        status = window.evaluate_js("document.querySelector('.outcome')?.className || ''")
+                        status = page_js("return document.querySelector('.outcome')?.className || ''")
                         if status:
                             if 'pass' not in status.split(): raise RuntimeError('Desafio reprovado: '+scenario)
                             break
                         time.sleep(.15)
                     else: raise RuntimeError('Teste guiado sem resposta: '+scenario)
-                    window.evaluate_js("document.getElementById('wizClose').click()")
-                window.evaluate_js("document.getElementById('returnwork').click()")
-                assert window.evaluate_js("!document.getElementById('lab').hidden")
+                    page_js("document.getElementById('wizClose').click()")
+                page_js("document.getElementById('returnwork').click()")
+                assert page_js("return !document.getElementById('lab').hidden")
                 if args.smoke_output: Path(args.smoke_output).write_text('OK: janela nativa, navegação opcional e 15 desafios reais', encoding='utf-8')
                 ui_status['ok'] = True
             except Exception as exc:
