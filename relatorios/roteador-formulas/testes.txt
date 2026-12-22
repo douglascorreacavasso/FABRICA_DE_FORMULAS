@@ -1,0 +1,22 @@
+NumPy 2.5.5 OpenCV 4.14.0
+...........EXEC: ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-c', 'raise SystemExit(7)']
+...EXEC: ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-c', 'import time;time.sleep(4)']
+......F..............................
+======================================================================
+FAIL: test_real_shell_install_update_and_rollback (test_release_gate.Gate.test_real_shell_install_update_and_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/testes/test_release_gate.py", line 47, in test_real_shell_install_update_and_rollback
+    setup=make('three');install(setup);self.assertEqual((dest/'version').read_text(),'three');self.assertEqual(memory.read_text(),'preserve')
+                        ^^^^^^^^^^^^^^
+  File "<checkout>/testes/test_release_gate.py", line 35, in install
+    r=subprocess.run(['bash',str(setup),mode],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30);self.assertEqual(r.returncode==0,ok,r.stdout.decode(errors='replace'))
+                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True : grep: <instalacao-temporaria>/dados/FabricaDeFormulas/.ff-stage.7dmbu0KI/smoke-test.txt: No such file or directory
+rmdir: failed to remove '<instalacao-temporaria>/dados/FabricaDeFormulas/install-prebuilt.lock': No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 51 tests in 4.647s
+
+FAILED (failures=1)

@@ -1,0 +1,28 @@
+test_real_shell_install_update_and_rollback (testes.test_release_gate.Gate.test_real_shell_install_update_and_rollback) ... ERROR
+
+======================================================================
+ERROR: test_real_shell_install_update_and_rollback (testes.test_release_gate.Gate.test_real_shell_install_update_and_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.aVbwPVmJ8C/testes/test_release_gate.py", line 46, in test_real_shell_install_update_and_rollback
+    setup=make('two',True);install(setup,False);self.assertEqual((dest/'version').read_text(),'one');self.assertEqual(memory.read_text(),'preserve')
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.aVbwPVmJ8C/testes/test_release_gate.py", line 35, in install
+    r=subprocess.run(['bash',str(setup),mode],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30);self.assertEqual(r.returncode==0,ok,r.stdout.decode(errors='replace'))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "<python>/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['bash', '<instalacao-temporaria>/setup.sh', '--no-launch']' timed out after 30 seconds
+
+----------------------------------------------------------------------
+Ran 1 test in 31.322s
+
+FAILED (errors=1)

@@ -45,6 +45,11 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/api/discover':
                 X,y,n=csv_data(d['csv'],d.get('target') or None)
                 if d.get('strategy')=='sparse':h=discover_sparse(X,y,n,seed=int(d.get('seed',42)),units=d.get('units'),target_units=d.get('target_units'))
+                elif d.get('strategy')=='route-learned':
+                    if d.get('units') is not None or d.get('target_units') is not None:
+                        raise ValueError('Para dimensões explícitas, use a estratégia sparse.')
+                    from .strategy_learning import run
+                    h=run(X,y,n,seed=int(d.get('seed',42)),budget=d.get('budget',2))
                 else:h=discover(X,y,n,seed=int(d.get('seed',42)),advanced=d.get('advanced',True) is True)
                 if d.get('persist', True) is not False: h['id']=save(h)
                 self.reply(200,h)

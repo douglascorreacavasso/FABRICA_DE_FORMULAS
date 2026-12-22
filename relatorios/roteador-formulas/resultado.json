@@ -1,0 +1,88 @@
+{
+  "train": [
+    "linear1",
+    "linear2",
+    "quad",
+    "sin",
+    "log",
+    "mix",
+    "logmix",
+    "product",
+    "cubicmulti"
+  ],
+  "test": [
+    "line_scaled",
+    "line_plane",
+    "cubic",
+    "quadshift",
+    "cos",
+    "recip",
+    "mix2",
+    "quadratic2",
+    "polyaug"
+  ],
+  "stored_edges": {
+    "linear": [
+      45,
+      10
+    ],
+    "native": [
+      45,
+      33
+    ],
+    "sparse": [
+      45,
+      45
+    ]
+  },
+  "comparison": {
+    "native_1": {
+      "n": 45,
+      "pass95": 35,
+      "accuracy": 0.7777777777777778,
+      "attempts": 45,
+      "candidates": 1640,
+      "seconds": 4.891971150999552
+    },
+    "native_2": {
+      "n": 45,
+      "pass95": 45,
+      "accuracy": 1.0,
+      "attempts": 55,
+      "candidates": 1660,
+      "seconds": 4.9722797969993735
+    },
+    "ucb1_1": {
+      "n": 45,
+      "pass95": 44,
+      "accuracy": 0.9837837837837838,
+      "attempts": 45,
+      "candidates": 117,
+      "seconds": 0.4472880449995955
+    },
+    "ucb1_2": {
+      "n": 45,
+      "pass95": 45,
+      "accuracy": 0.9987987987987987,
+      "attempts": 46,
+      "candidates": 164,
+      "seconds": 0.5092434089997369
+    },
+    "contextual_1": {
+      "n": 45,
+      "pass95": 45,
+      "accuracy": 1.0,
+      "attempts": 45,
+      "candidates": 585,
+      "seconds": 2.515700147999951
+    },
+    "contextual_2": {
+      "n": 45,
+      "pass95": 45,
+      "accuracy": 1.0,
+      "attempts": 45,
+      "candidates": 585,
+      "seconds": 2.515700147999951
+    }
+  }
+}

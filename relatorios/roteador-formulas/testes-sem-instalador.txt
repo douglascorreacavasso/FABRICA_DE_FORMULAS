@@ -1,0 +1,7 @@
+...........EXEC: ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-c', 'raise SystemExit(7)']
+...EXEC: ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-c', 'import time;time.sleep(4)']
+....................................
+----------------------------------------------------------------------
+Ran 50 tests in 3.486s
+
+OK
