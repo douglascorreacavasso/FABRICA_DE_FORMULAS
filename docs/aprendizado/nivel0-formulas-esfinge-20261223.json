@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "project": "FABRICA_DE_FORMULAS",
+  "date": "2026-12-23",
+  "baseCommit": "7d87b83fe8417f2082770b63c8e1db1666167169",
+  "state": "candidate",
+  "technicalLearnings": [
+    {
+      "id": "selection-by-error",
+      "finding": "Binary hit-rate ties hide meaningful MAE differences; use group-wise validation error plus sample-size-adjusted complexity penalty without using holdout for ranking.",
+      "evidence": {
+        "observedDrop": {
+          "oldFamily": "cosseno",
+          "newFamily": "quadrática",
+          "trainSelectionProofDistinct": [
+            18,
+            6,
+            6
+          ],
+          "holdoutMAE": {
+            "old": 0.01737860642603654,
+            "new": 0.000002727374565116014
+          },
+          "seed": 42
+        },
+        "across20Seeds": {
+          "oldCosineCount": 20,
+          "newQuadraticCount": 20,
+          "medianMAEOld": 0.021175377424178222,
+          "medianMAENew": 0.0000024652335476234763,
+          "worstMAEOld": 0.03940393413384887,
+          "worstMAENew": 0.000003817571192675044
+        }
+      }
+    },
+    {
+      "id": "esfinge-frozen-candidates",
+      "finding": "Use real ESFINGE maximum finite disagreement on permitted outside-domain points; measurement chosen for discrimination is selection and must not count as independent proof.",
+      "source": {
+        "repo": "MOTRIZ-Fabrica-de-Motores",
+        "commit": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+        "version": "0.1.0"
+      },
+      "evidence": {
+        "simulator": "IMPACTO vertical-drop simulation",
+        "probe": {
+          "x": 2.9,
+          "simulatedMeasurement": 41.7719,
+          "quadraticError": 0.000027430795157101784,
+          "cosineError": 20.329075929189734,
+          "state": "candidata"
+        },
+        "separateExternalProof": {
+          "points": 3,
+          "baselineCorrect": 0,
+          "candidateCorrect": 3,
+          "baselineMAE": 4.333101954116345,
+          "candidateMAE": 0.000009323223626604241,
+          "interval": [
+            1.2,
+            2.4
+          ],
+          "state": "validada_empiricamente_no_intervalo_testado"
+        }
+      }
+    },
+    {
+      "id": "continuous-vs-discrete",
+      "finding": "The continuous 4.9*t² law is not identical to output of the discrete integrator; preserve measured coefficients and label simulation."
+    },
+    {
+      "id": "preserve-baselines",
+      "finding": "Parsimony with small validation size rejected a spurious added 1/x term for beam data; force and plastic remain linear.",
+      "evidence": {
+        "beamMAE": 0.0002574047174473774,
+        "forceMAE": 0.0000014363201201646654,
+        "plasticMAE": 1.4802973661668753e-16
+      }
+    }
+  ],
+  "testResults": {
+    "core": 16,
+    "apiHarness": 5,
+    "passed": 21,
+    "failed": 0,
+    "pythonSyntax": true,
+    "javascriptSyntax": true,
+    "physicalExperiment": false,
+    "nativeGUI": false,
+    "fullHistoricalCI": false
+  },
+  "privacy": "No archive, private graph, raw rows, environment paths, personal files or Nerael data published."
+}
