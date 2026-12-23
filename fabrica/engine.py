@@ -77,7 +77,7 @@ def _fit(terms,names,X,y):
         return '+'.join(pieces) or '0'
     except (ValueError,np.linalg.LinAlgError,FloatingPointError,OverflowError): return None
 
-def discover(X,y,names,seed=42,atol=1e-6,rtol=1e-5,quick=False,advanced=True):
+def discover(X,y,names,seed=42,atol=1e-6,rtol=1e-5,quick=False,advanced=True,*,probe_points=None):
     names_ok(names); X=np.asarray(X,float); y=np.asarray(y,float)
     if X.ndim!=2 or X.shape!=(len(y),len(names)) or y.ndim!=1 or len(y)>MAX_ROWS or not np.isfinite(X).all() or not np.isfinite(y).all(): raise ValueError('Dados finitos, tabulares e alinhados exigidos.')
     if not all(math.isfinite(v) and v>=0 for v in (atol,rtol)): raise ValueError('Tolerância inválida.')
@@ -110,6 +110,8 @@ def discover(X,y,names,seed=42,atol=1e-6,rtol=1e-5,quick=False,advanced=True):
             ok=within(p,y,atol,rtol)
         good=np.ones(int(idx.max())+1,dtype=bool); np.logical_and.at(good,idx,ok)
         m['acerto_linhas']=m['acerto'];m['acerto']=float(good.mean());m['distintos']=len(good)
+        from .selection import grouped_mae
+        m['mae_grupos']=grouped_mae(p,y,idx)
         return m
     def add(kind,e):
         if not e:return
@@ -124,6 +126,19 @@ def discover(X,y,names,seed=42,atol=1e-6,rtol=1e-5,quick=False,advanced=True):
         from .composition import composed_candidates
         for kind,e in composed_candidates(names,xt,yt,_fit,evaluate):add(kind,e)
     if not scored: raise ValueError('Nenhuma candidata calculável.')
-    _,kind,e,t,s=min(scored,key=lambda z:z[0]); h=grouped_metrics(e,xh,yh)
+    from .selection import choose, compact, family
+    winner,rivals,near=choose(scored,float(np.max(np.abs(yt))))
+    _,kind,e,t,s=winner
+    kind=family(kind,e,names)
+    h=grouped_metrics(e,xh,yh)  # independent proof; never used in candidate selection
+    domain={n:[float(X[:,i].min()),float(X[:,i].max())] for i,n in enumerate(names)}
+    rival_records=[dict(compact(v),familia=family(v[1],v[2],names)) for v in rivals]
+    near_records=[dict(compact(v),familia=family(v[1],v[2],names)) for v in near]
+    from .esfinge import propor_teste
+    probe=propor_teste(rival_records,names,domain,probe_points,atol,rtol)
+    strict_probe=propor_teste(near_records,names,domain,probe_points,atol,rtol)
+    ambiguous=strict_probe.get('estado')=='medicao_recomendada'
     status='validada_empiricamente' if min(t['acerto'],s['acerto'],h['acerto'])>=.95 and h['distintos']>=3 and not any(m['invalidos'] for m in (t,s,h)) else 'candidata'
-    return {'expressao':e,'familia':kind,'variaveis':names,'treino':t,'selecao':s,'teste':h,'estado':status,'distintos':distinct,'candidatas':len(scored),'semente':seed,'tolerancias':{'abs':atol,'rel':rtol},'aviso':'Validação empírica no conjunto fornecido; não é prova, causalidade ou garantia fora do domínio.','dominio_observado':{n:[float(X[:,i].min()),float(X[:,i].max())] for i,n in enumerate(names)}}
+    if ambiguous: status='candidata'
+    return {'expressao':e,'familia':kind,'variaveis':names,'treino':t,'selecao':s,'teste':h,'estado':status,'distintos':distinct,'candidatas':len(scored),'semente':seed,'tolerancias':{'abs':atol,'rel':rtol},'aviso':'Validação empírica no conjunto fornecido; não é prova, causalidade ou garantia fora do domínio.','dominio_observado':domain,'selecao_diagnostico':{'criterio':'acerto_selecao, log MAE por grupos + penalidade de complexidade ajustada ao n, faixa 10% da pontuação', 'rivais':rival_records,'empates_estritos':near_records,'ambiguidade':ambiguous},'esfinge':probe,'estado_extrapolacao':'candidata'}
+
