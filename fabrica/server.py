@@ -51,8 +51,10 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(d,dict): return self.reply(400,{'erro':'Objeto JSON exigido'})
             if self.path=='/api/discover':
                 X,y,n=csv_data(d['csv'],d.get('target') or None)
-                if d.get('strategy')=='sparse':h=discover_sparse(X,y,n,seed=int(d.get('seed',42)),units=d.get('units'),target_units=d.get('target_units'))
-                else:h=discover(X,y,n,seed=int(d.get('seed',42)),advanced=d.get('advanced',True) is True)
+                if d.get('strategy')=='sparse':
+                    if any(k in d for k in ('probe_points','atol','rtol')): raise ValueError('ESFINGE e tolerâncias opcionais exigem busca clássica ou com composição.')
+                    h=discover_sparse(X,y,n,seed=int(d.get('seed',42)),units=d.get('units'),target_units=d.get('target_units'))
+                else:h=discover(X,y,n,seed=int(d.get('seed',42)),advanced=d.get('advanced',True) is True,atol=d.get('atol',1e-6),rtol=d.get('rtol',1e-5),probe_points=d.get('probe_points'))
                 if d.get('persist', True) is not False: h['id']=save(h)
                 USO.passo('descobrir:'+('esparsa' if d.get('strategy')=='sparse' else 'busca'),h.get('estado')=='validada_empiricamente',origem='dados',destino=str(h.get('estado') or 'sem_estado'))
                 self.reply(200,h)
@@ -78,3 +80,4 @@ def main():
     except KeyboardInterrupt:pass
     finally:s.server_close()
 if __name__=='__main__':main()
+
