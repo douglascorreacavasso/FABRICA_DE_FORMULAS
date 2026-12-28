@@ -81,7 +81,7 @@ def run(args):
         import webview
         webview.settings['ALLOW_DOWNLOADS']=True
         set_windows_identity()
-        window = webview.create_window('Fábrica de Fórmulas — V2.4.4',url,width=1280,height=850,min_size=(420,520))
+        window = webview.create_window('Fábrica de Fórmulas — V2.4.5',url,width=1280,height=850,min_size=(420,520))
         native_check = {'icon': False, 'taskbar': False}
         ui_done = threading.Event(); ui_status = {'ok': False}
         def before_show():

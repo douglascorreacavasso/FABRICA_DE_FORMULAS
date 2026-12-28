@@ -1,4 +1,4 @@
-# Fábrica de Fórmulas — V2.4.4
+# Fábrica de Fórmulas — V2.4.5
 
 **Laboratório matemático desktop independente** | Windows • Linux • macOS
 
@@ -14,7 +14,7 @@ Descobrir relações matemáticas em dados, propor fórmulas, testar sua validad
 
 ## Distribuição e instalação
 
-Esta árvore contém **código-fonte de engenharia**, não a versão operacional pronta. A distribuição V2.4.4 utiliza pacotes compilados nos respectivos sistemas em CI. Não compila Python nem bibliotecas na máquina do beta tester. Os antigos bootstraps online foram retirados da raiz publicável; seu código permanece em `instalador/bootstrap/` para desenvolvimento, não como rota de instalação pública.
+Esta árvore contém **código-fonte de engenharia**, não a versão operacional pronta. A distribuição V2.4.5 utiliza pacotes compilados nos respectivos sistemas em CI. Não compila Python nem bibliotecas na máquina do beta tester. Os antigos bootstraps online foram retirados da raiz publicável; seu código permanece em `instalador/bootstrap/` para desenvolvimento, não como rota de instalação pública.
 
 | Plataforma alvo | Nome do pacote gerado após CI |
 |---|---|
