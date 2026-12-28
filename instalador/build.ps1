@@ -13,7 +13,7 @@ Check-Native
 python -m unittest discover -s testes -v
 Check-Native
 if (!(Get-Command node.exe -ErrorAction SilentlyContinue)) { throw 'Node.js local necessário ao modo criativo CAIN' }
-python -m PyInstaller --noconfirm --clean --onedir --windowed --add-data 'fabrica/bridge.cjs:fabrica' --add-data 'fabrica/vendor:fabrica/vendor' --name FabricaDeFormulas --icon assets/icone.ico --version-file instalador/versao.txt --add-data 'fabrica/index.html:fabrica' --add-data 'fabrica/guide.css:fabrica' --add-data 'fabrica/guide.js:fabrica' --add-data 'fabrica/navigation.js:fabrica' --add-data 'fabrica/icone.png:fabrica' --add-data 'fabrica/icone.ico:fabrica' --add-data 'relatorios/RELATORIO_CICLOS.json:relatorios' --collect-all webview desktop.py
+python -m PyInstaller --noconfirm --clean --onedir --windowed --add-data 'fabrica/bridge.cjs:fabrica' --add-data 'fabrica/vendor:fabrica/vendor' --add-data 'fabrica/cain24:fabrica/cain24' --name FabricaDeFormulas --icon assets/icone.ico --version-file instalador/versao.txt --add-data 'fabrica/index.html:fabrica' --add-data 'fabrica/guide.css:fabrica' --add-data 'fabrica/guide.js:fabrica' --add-data 'fabrica/navigation.js:fabrica' --add-data 'fabrica/icone.png:fabrica' --add-data 'fabrica/icone.ico:fabrica' --add-data 'relatorios/RELATORIO_CICLOS.json:relatorios' --collect-all webview desktop.py
 Check-Native
 $exe = Join-Path $PWD 'dist/FabricaDeFormulas/FabricaDeFormulas.exe'
 $proof = Join-Path $PWD 'smoke-windows.txt'

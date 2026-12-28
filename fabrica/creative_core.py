@@ -38,6 +38,7 @@ class Cain:
         self.p.stdin.close()
         try:self.p.wait(timeout=3)
         except subprocess.TimeoutExpired:self.p.kill();self.p.wait(timeout=3)
+        finally:self.p.stdout.close();self.p.stderr.close()
     def request(self,q):return self.call({'action':'request','q':q})['result']
     def feedback(self,ticket,items):return self.call({'action':'feedback','ticket':ticket,'items':items})['memory']
 def verified_rows(rows,n):
@@ -154,6 +155,8 @@ def execute(factory,project,data,base):
         if factory=='formulas':
             vals=data.get('values');target=data.get('target')
             if not isinstance(vals,list) or len(vals)!=4 or any(type(x) is not int or not 1<=x<=99 for x in vals) or type(target) is not int or abs(target)>100000:raise ValueError('Quatro inteiros 1–99 e alvo inteiro (até 100000).')
+            manual=data.get('r24_variations',False)
+            if type(manual) is not bool:raise ValueError('Modo de variações inválido')
             q={'version':1,'id':id_,'goal':'soma','context':{'values':vals,'target':target},'constraints':{'budget':10000}}
             r=client.request(q);candidates=[];items=[]
             from .engine import evaluate
@@ -167,6 +170,20 @@ def execute(factory,project,data,base):
                 items.append({'method':a['method']['id'],'ok':bool(ok)})
             if items and r.get('ticket'):memory=client.feedback(r['ticket'],items);write(m,memory)
             report.update(candidates=candidates,status='candidato_verificado' if any(a['verified'] for a in candidates) else 'abstencao',baseline=arithmetic_baseline(vals,target),used=r.get('used'),scope='Identidade aritmética exata; não descoberta de lei geral.')
+            if manual or report['status']=='abstencao':
+                from .arithmetic_r24 import explore
+                import sqlite3
+                try:
+                    extra=explore(base,project,vals,target,[a['expression'] for a in candidates if a.get('verified')])
+                except (ValueError,RuntimeError,OSError,sqlite3.DatabaseError,subprocess.SubprocessError):
+                    extra={'status':'cain_unavailable','candidates':[],'automatic_promotion':False}
+                report['r24']=extra
+                if report['status']=='abstencao' and extra['status']=='candidato_verificado':
+                    report['candidates']+=extra['candidates']
+                    report['status']='candidato_verificado'
+                report['r24_trigger']='manual' if manual else 'r19_abstention'
+            else:report['r24']={'status':'not_needed','candidates':[]}
+
         else:
             n=data.get('n')
             if type(n) is not int or not 1<=n<=3:raise ValueError('1 a 3 entradas binárias.')

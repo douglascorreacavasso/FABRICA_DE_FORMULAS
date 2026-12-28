@@ -1,0 +1,30 @@
+name: Fabrica de Formulas CAIN R24 - aritmetica pura
+on:
+  push:
+    branches: ['candidate/cain-r19-factories-r22']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fabrica
+            testes/test_cain_r24.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy==2.2.6 Pillow==11.3.0
+      - shell: pwsh
+        run: |
+          python -B -X utf8 -m unittest discover -s testes -p test_cain_r24.py -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+

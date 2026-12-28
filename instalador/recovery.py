@@ -69,6 +69,7 @@ def build(profile,work,req,system):
     run([p,'-m','unittest','discover','-s','testes','-q'],300)
     dist=folder/'dist';args=[p,'-m','PyInstaller','--noconfirm','--clean','--onedir','--name','FabricaDeFormulas','--distpath',dist,'--workpath',folder/'work','--specpath',folder,'--paths',ROOT]
     for a in ASSETS:args+=['--add-data',str(ROOT/'fabrica'/a)+':fabrica']
+    args+=['--add-data',str(ROOT/'fabrica/bridge.cjs')+':fabrica','--add-data',str(ROOT/'fabrica/vendor')+':fabrica/vendor','--add-data',str(ROOT/'fabrica/cain24')+':fabrica/cain24']
     args+=['--add-data',str(ROOT/'relatorios/RELATORIO_CICLOS.json')+':relatorios','--collect-all','webview']
     if system=='Windows':args+=['--windowed','--icon',ROOT/'assets/icone.ico','--version-file',ROOT/'instalador/versao.txt']
     elif system=='Darwin':args+=['--windowed','--icon',ROOT/'assets/icone.icns','--osx-bundle-identifier','com.douglascorreacavasso.fabricadeformulas']
