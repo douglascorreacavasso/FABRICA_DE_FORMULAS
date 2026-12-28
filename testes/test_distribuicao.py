@@ -22,7 +22,7 @@ class Distribuicao(unittest.TestCase):
     def test_http_distribuicao(self):
         s=ThreadingHTTPServer(('127.0.0.1',0),Handler); t=threading.Thread(target=s.serve_forever,daemon=True);t.start(); url=f'http://127.0.0.1:{s.server_address[1]}'
         try:
-            with urlopen(url+'/',timeout=10) as r:self.assertIn('V2.4.4',r.read().decode())
+            with urlopen(url+'/',timeout=10) as r:self.assertIn('V'+(ROOT/'VERSION').read_text(encoding='utf-8').strip(),r.read().decode())
             with urlopen(url+'/favicon.ico',timeout=10) as r:self.assertEqual(r.read(4),b'\x00\x00\x01\x00')
             with urlopen(url+'/icone.png',timeout=10) as r:self.assertEqual(r.read(8),b'\x89PNG\r\n\x1a\n')
             with urlopen(url+'/api/audit',timeout=10) as r:self.assertTrue(json.load(r))
