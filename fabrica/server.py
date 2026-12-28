@@ -49,7 +49,10 @@ class Handler(BaseHTTPRequestHandler):
             if len(raw)!=length: return self.reply(400,{'erro':'Envio incompleto'})
             d=json.loads(raw)
             if not isinstance(d,dict): return self.reply(400,{'erro':'Objeto JSON exigido'})
-            if self.path=='/api/discover':
+            if self.path=='/api/cain-explore':
+                from .creative_core import execute
+                self.reply(200,execute('formulas',d['project'],d['data'],Path(DB).parent/'cain-isolated'))
+            elif self.path=='/api/discover':
                 X,y,n=csv_data(d['csv'],d.get('target') or None)
                 if d.get('strategy')=='sparse':h=discover_sparse(X,y,n,seed=int(d.get('seed',42)),units=d.get('units'),target_units=d.get('target_units'))
                 else:h=discover(X,y,n,seed=int(d.get('seed',42)),advanced=d.get('advanced',True) is True)
