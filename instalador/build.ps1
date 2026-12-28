@@ -20,6 +20,13 @@ $proof = Join-Path $PWD 'smoke-windows.txt'
 Remove-Item $proof -ErrorAction SilentlyContinue
 $p = Run-Bounded $exe @('--smoke-test','--smoke-output',('"'+$proof+'"'))
 if ($p.ExitCode -ne 0 -or !(Test-Path $proof) -or !( (Get-Content $proof -Raw -Encoding UTF8).StartsWith('OK:') )) { throw 'Teste do executável falhou' }
+$cainProof = Join-Path $PWD 'smoke-cain-r24-frozen.json'
+$p = Run-Bounded $exe @('--cain-self-test',('"' + $cainProof + '"')) 180
+if ($p.ExitCode -ne 0 -or !(Test-Path $cainProof)) { throw 'CAIN R24 frozen failed' }
+$cain = Get-Content -LiteralPath $cainProof -Raw -Encoding UTF8 | ConvertFrom-Json
+if (!$cain.ok -or !$cain.frozen -or $cain.r24_proof.samples -ne 10 -or !$cain.r24_proof.deduplicated) { throw 'CAIN R24 receipt invalid' }
+python instalador/payload_manifest.py
+Check-Native
 $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (!$iscc) { $iscc = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'; if (!(Test-Path $iscc)) { $iscc = $null } }
 if (!$iscc) { throw 'Instale Inno Setup 6.3 ou superior antes de compilar.' }
@@ -37,6 +44,11 @@ try {
   Remove-Item $proof2 -ErrorAction SilentlyContinue
   $p = Run-Bounded $installed @('--smoke-test','--smoke-output',('"'+$proof2+'"'))
   if ($p.ExitCode -ne 0 -or !(Test-Path $proof2) -or !( (Get-Content $proof2 -Raw -Encoding UTF8).StartsWith('OK:') )) { throw 'Teste do programa instalado falhou' }
+  $cainInstalled = Join-Path $PWD 'smoke-cain-r24-installed.json'
+  $p = Run-Bounded $installed @('--cain-self-test',('"' + $cainInstalled + '"')) 180
+  if ($p.ExitCode -ne 0 -or !(Test-Path $cainInstalled)) { throw 'CAIN R24 installed failed' }
+  $ci = Get-Content -LiteralPath $cainInstalled -Raw -Encoding UTF8 | ConvertFrom-Json
+  if (!$ci.ok -or !$ci.frozen -or $ci.r24_proof.samples -ne 10 -or !$ci.r24_proof.deduplicated) { throw 'CAIN installed receipt invalid' }
   if ($TestUI) {
     $proofUI = Join-Path $PWD 'smoke-ui-windows.txt'
     Remove-Item $proofUI -ErrorAction SilentlyContinue

@@ -1,4 +1,4 @@
-﻿#define AppVersion "2.4.4"
+﻿#define AppVersion "2.4.5"
 [Setup]
 AppId=FabricaDeFormulas.DouglasCorreaCavasso
 AppName=Fábrica de Fórmulas
@@ -14,13 +14,14 @@ OutputDir=..\release
 OutputBaseFilename=FabricaDeFormulas-Setup-x64
 SetupIconFile=..\assets\icone.ico
 UninstallDisplayIcon={app}\FabricaDeFormulas.exe
-Compression=lzma2
-SolidCompression=yes
+CompressionThreads=1
+Compression=lzma2/fast
+SolidCompression=no
 WizardStyle=modern
 DisableProgramGroupPage=yes
 AppMutex=DouglasCorreaCavasso.FabricaDeFormulas.Running
 MinVersion=10.0
-CloseApplications=yes
+CloseApplications=no
 RestartApplications=no
 [Languages]
 Name: "ptbr"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
