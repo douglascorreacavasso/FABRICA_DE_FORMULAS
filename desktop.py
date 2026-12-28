@@ -25,6 +25,9 @@ def set_window_icon(window):
 
 
 def main():
+    if len(sys.argv)==3 and sys.argv[1]=="--cain-self-test":
+        from creative_qa import run as cain_qa
+        raise SystemExit(cain_qa("formulas",sys.argv[2]))
     p=argparse.ArgumentParser(); p.add_argument('--smoke-test', action='store_true'); p.add_argument('--smoke-output'); p.add_argument('--ui-smoke-test', action='store_true'); args=p.parse_args()
     if args.smoke_test or args.ui_smoke_test:
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:

@@ -1,4 +1,4 @@
-﻿param([switch]$TestInstaller, [switch]$TestUI)
+param([switch]$TestInstaller, [switch]$TestUI)
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
 . (Join-Path $PSScriptRoot 'bootstrap/process.ps1')
@@ -12,7 +12,8 @@ python -m pip install -r requirements-windows.txt
 Check-Native
 python -m unittest discover -s testes -v
 Check-Native
-python -m PyInstaller --noconfirm --clean --onedir --windowed --name FabricaDeFormulas --icon assets/icone.ico --version-file instalador/versao.txt --add-data 'fabrica/index.html:fabrica' --add-data 'fabrica/guide.css:fabrica' --add-data 'fabrica/guide.js:fabrica' --add-data 'fabrica/navigation.js:fabrica' --add-data 'fabrica/icone.png:fabrica' --add-data 'fabrica/icone.ico:fabrica' --add-data 'relatorios/RELATORIO_CICLOS.json:relatorios' --collect-all webview desktop.py
+if (!(Get-Command node.exe -ErrorAction SilentlyContinue)) { throw 'Node.js local necessário ao modo criativo CAIN' }
+python -m PyInstaller --noconfirm --clean --onedir --windowed --add-data 'fabrica/bridge.cjs:fabrica' --add-data 'fabrica/vendor:fabrica/vendor' --name FabricaDeFormulas --icon assets/icone.ico --version-file instalador/versao.txt --add-data 'fabrica/index.html:fabrica' --add-data 'fabrica/guide.css:fabrica' --add-data 'fabrica/guide.js:fabrica' --add-data 'fabrica/navigation.js:fabrica' --add-data 'fabrica/icone.png:fabrica' --add-data 'fabrica/icone.ico:fabrica' --add-data 'relatorios/RELATORIO_CICLOS.json:relatorios' --collect-all webview desktop.py
 Check-Native
 $exe = Join-Path $PWD 'dist/FabricaDeFormulas/FabricaDeFormulas.exe'
 $proof = Join-Path $PWD 'smoke-windows.txt'
@@ -20,6 +21,7 @@ Remove-Item $proof -ErrorAction SilentlyContinue
 $p = Run-Bounded $exe @('--smoke-test','--smoke-output',('"'+$proof+'"'))
 if ($p.ExitCode -ne 0 -or !(Test-Path $proof) -or !( (Get-Content $proof -Raw -Encoding UTF8).StartsWith('OK:') )) { throw 'Teste do executável falhou' }
 $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (!$iscc) { $iscc = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'; if (!(Test-Path $iscc)) { $iscc = $null } }
 if (!$iscc) { throw 'Instale Inno Setup 6.3 ou superior antes de compilar.' }
 & $iscc 'instalador/FabricaDeFormulas.iss'
 Check-Native
